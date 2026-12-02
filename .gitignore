@@ -1,0 +1,37 @@
+# Dependencies and tooling caches
+node_modules/
+.npm/
+.vite/
+.eslintcache
+*.tsbuildinfo
+
+# Compiled output and test reports
+/dist/
+/dist-ssr/
+/dist.zip
+/coverage/
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+/.aws/
+/.agents/
+/.codex/
+/.vercel/
+
+# Editor, OS and debug files
+.idea/
+.vscode/
+.aider*
+.qodo/
+.DS_Store
+Thumbs.db
+*.log
+/error.txt

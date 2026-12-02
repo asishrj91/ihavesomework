@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Advanced font conversion · ihavesomework</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #fff;
+        color: #282337;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 760px;
+        margin: auto;
+      }
+      h2 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: -0.7px;
+      }
+      p,
+      small {
+        color: #696477;
+      }
+      label {
+        display: block;
+        font-weight: 650;
+      }
+      select,
+      input[type='file'] {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        margin: 9px 0;
+        font: inherit;
+      }
+      select {
+        padding: 11px;
+        border: 1px solid #dcd6e9;
+        border-radius: 9px;
+        color: inherit;
+        background: inherit;
+      }
+      #drop {
+        margin: 20px 0;
+        padding: 23px;
+        border: 2px dashed #d6c6f3;
+        border-radius: 14px;
+        background: #f8f5ff;
+        overflow-wrap: anywhere;
+      }
+      #filename {
+        display: block;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+      button,
+      .download {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 9px;
+        background: #7441c8;
+        color: #fff;
+        font: 600 15px system-ui;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      progress {
+        width: 100%;
+        accent-color: #7441c8;
+      }
+      #status {
+        min-height: 26px;
+        overflow-wrap: anywhere;
+      }
+      #status.error {
+        color: #b32739;
+      }
+      #status.ok {
+        color: #20734c;
+      }
+      #result {
+        margin-top: 16px;
+        padding: 17px;
+        border: 1px solid #cbe4da;
+        border-radius: 12px;
+        background: #f3fbf8;
+      }
+      details {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #e6e0ed;
+        font-size: 13px;
+        color: #696477;
+      }
+      summary {
+        cursor: pointer;
+        color: #282337;
+        font-weight: 650;
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 12px;
+        color: #696477;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #26a69a;
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #201c29;
+          color: #f0edf6;
+        }
+        p,
+        small,
+        details,
+        footer {
+          color: #c3bbcf;
+        }
+        summary {
+          color: #f0edf6;
+        }
+        #drop {
+          background: #2d253b;
+          border-color: #675279;
+        }
+        #result {
+          background: #213b32;
+          border-color: #376b52;
+        }
+        #status.ok {
+          color: #90d5b1;
+        }
+        #status.error {
+          color: #ffb1ba;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h2>Take your type anywhere.</h2>
+      <p>
+        Convert WOFF2, TTF, and OTF entirely on this device. Choose a font and
+        the format you need.
+      </p>
+      <div id="drop">
+        <label for="font">Choose or drop a font</label>
+        <input
+          id="font"
+          type="file"
+          accept=".ttf,.otf,.woff2,font/ttf,font/otf,font/woff2"
+        />
+        <small>One file · up to 20 MiB</small>
+        <span id="filename"></span>
+      </div>
+      <label for="target">Output format</label>
+      <select id="target">
+        <option value="woff2">WOFF2 — compressed web font</option>
+        <option value="ttf">TTF — TrueType outlines</option>
+        <option value="otf">OTF — CFF outlines</option>
+      </select>
+      <button id="convert" type="button" disabled>Convert font</button>
+      <progress id="progress" hidden></progress>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section id="result" hidden aria-label="Converted font">
+        <strong>Your font is ready.</strong>
+        <p id="summary"></p>
+        <a id="download" class="download" download>Download font</a>
+      </section>
+      <details>
+        <summary>Conversion details</summary>
+        <p>
+          WOFF2 compression keeps the source font’s outline type. TTF and OTF
+          output convert outlines when needed; this can change curve precision
+          and remove incompatible hinting. Variable fonts, collections, and
+          unusual tables may fail. Check the downloaded font in your design
+          software before using it.
+        </p>
+        <p>
+          Font files stay on your device. Input and expanded WOFF2 data are
+          limited to 20 MiB; output is limited to 40 MiB. Convert only fonts
+          whose license permits modification.
+        </p>
+      </details>
+      <footer>
+        Powered by Font Flux JS (GPL-3.0-only) and brotli-wasm (Apache-2.0).
+        Modified for ihavesomework. License and source links are below the
+        converter.
+      </footer>
+    </main>
+    <!-- FONT_SCRIPTS -->
+  </body>
+</html>

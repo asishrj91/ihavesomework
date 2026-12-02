@@ -1,0 +1,114 @@
+.video-mp4-tool {
+  max-width: 900px;
+  margin: auto;
+  padding: 26px;
+  color: var(--ink);
+}
+.video-mp4-tool header h2 {
+  font-size: 27px;
+  letter-spacing: -0.7px;
+  margin: 9px 0;
+}
+.video-mp4-tool header p,
+.video-mp4-help {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+.video-mp4-panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  margin-top: 24px;
+}
+.video-mp4-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 38px 15px;
+  text-align: center;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  background: var(--page);
+}
+.video-mp4-drop.is-dragging {
+  border-color: var(--green);
+  background: var(--soft-green);
+}
+.video-mp4-drop > svg {
+  color: var(--green);
+  font-size: 44px;
+}
+.video-mp4-drop strong {
+  overflow-wrap: anywhere;
+}
+.video-mp4-drop span,
+.video-mp4-details span,
+.video-mp4-ready span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.video-mp4-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 4px 4px;
+}
+.video-mp4-details strong,
+.video-mp4-ready strong {
+  color: var(--green);
+  font-size: 14px;
+}
+.video-mp4-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+.video-mp4-status {
+  color: var(--muted);
+  font-size: 12px;
+}
+.video-mp4-ready {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--soft-green);
+}
+.video-mp4-ready span {
+  flex: 1;
+}
+.video-mp4-help {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 12px;
+}
+.video-mp4-help summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+.video-mp4-tool .MuiButton-root {
+  text-transform: none;
+}
+@media (max-width: 700px) {
+  .video-mp4-tool {
+    padding: 15px;
+  }
+  .video-mp4-panel {
+    padding: 16px;
+  }
+  .video-mp4-actions {
+    flex-wrap: wrap;
+  }
+  .video-mp4-ready span {
+    flex-basis: 100%;
+  }
+}

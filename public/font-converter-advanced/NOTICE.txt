@@ -1,0 +1,11 @@
+Advanced font converter for ihavesomework
+
+Font Flux JS 2.9.0: https://github.com/mattlag/Font-Flux-JS (GPL-3.0-only).
+Supplied module SHA-256: d54acf3c4776e3712b5e7cdf126794166515c838e2c3d4a4e0934dac0fc930d9
+Browser modification: replace Node and package Brotli imports with an inlined brotli-wasm instance.
+Local UI, size checks, output validation, and isolated page: scripts/font-advanced/.
+Brotli WASM 3.0.1: https://github.com/httptoolkit/brotli-wasm (Apache-2.0).
+Pako code is included in the supplied Font Flux build; see upstream notices.
+The converter works locally and makes no network requests.
+The source bundle includes the supplied module, modification, UI, Brotli files, and build recipe.
+Font licenses remain with their respective font files; users should check them before converting.

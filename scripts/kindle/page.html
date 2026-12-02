@@ -1,0 +1,231 @@
+<!doctype html>
+<!-- This standalone application is GPL-3.0. See NOTICE.txt and LICENSE.txt. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>EPUB to Kindle · ihavesomework</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          15px/1.6 system-ui,
+          sans-serif;
+        background: #fff;
+        color: #282337;
+      }
+      main {
+        max-width: 760px;
+        margin: auto;
+      }
+      h2 {
+        margin: 0;
+        font-size: 26px;
+        letter-spacing: -0.7px;
+      }
+      p {
+        color: #696477;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 20px 0;
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      legend {
+        font-weight: 650;
+        margin-bottom: 8px;
+      }
+      fieldset label {
+        border: 1px solid #dcd6e9;
+        border-radius: 10px;
+        padding: 12px;
+        flex: 1;
+        min-width: 170px;
+      }
+      small {
+        display: block;
+        color: #696477;
+      }
+      input[type='file'] {
+        max-width: 100%;
+        display: block;
+        margin: 14px 0;
+      }
+      #drop {
+        background: #f8f5ff;
+        border: 2px dashed #d6c6f3;
+        border-radius: 14px;
+        padding: 22px;
+        overflow-wrap: anywhere;
+      }
+      button,
+      .download {
+        border: 0;
+        border-radius: 9px;
+        background: #7441c8;
+        color: #fff;
+        font: 600 15px system-ui;
+        padding: 13px 20px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        margin-top: 15px;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      #status {
+        min-height: 26px;
+        overflow-wrap: anywhere;
+      }
+      #status.error {
+        color: #b32739;
+      }
+      #status.ok {
+        color: #20734c;
+      }
+      #result {
+        border: 1px solid #cbe4da;
+        background: #f3fbf8;
+        border-radius: 12px;
+        padding: 16px;
+        margin-top: 15px;
+      }
+      progress {
+        width: 100%;
+        accent-color: #7441c8;
+      }
+      details {
+        margin-top: 24px;
+        border-top: 1px solid #e6e0ed;
+        padding-top: 16px;
+        color: #696477;
+        font-size: 13px;
+      }
+      summary {
+        cursor: pointer;
+        color: #282337;
+        font-weight: 650;
+      }
+      footer {
+        font-size: 12px;
+        color: #696477;
+        margin-top: 24px;
+      }
+      footer a {
+        color: #7441c8;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #26a69a;
+        outline-offset: 3px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #201c29;
+          color: #f0edf6;
+        }
+        p,
+        small,
+        details,
+        footer {
+          color: #c3bbcf;
+        }
+        summary {
+          color: #f0edf6;
+        }
+        #drop {
+          background: #2d253b;
+          border-color: #675279;
+        }
+        #result {
+          background: #213b32;
+          border-color: #376b52;
+        }
+        #status.ok {
+          color: #90d5b1;
+        }
+        #status.error {
+          color: #ffb1ba;
+        }
+        footer a {
+          color: #c4a5ff;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h2>Your book, ready for Kindle.</h2>
+      <p>
+        Convert an unencrypted EPUB locally. Select a format, choose a book,
+        then convert.
+      </p>
+      <fieldset id="formats">
+        <legend>Output format</legend>
+        <label
+          ><input name="format" type="radio" value="azw3" checked /> AZW3
+          (KF8)<small>Richer text styling and layout.</small></label
+        ><label
+          ><input name="format" type="radio" value="mobi" /> MOBI (version
+          6)<small>Legacy format with simpler styling.</small></label
+        >
+      </fieldset>
+      <div id="drop">
+        <label for="book"><strong>Choose or drop an EPUB</strong></label
+        ><input
+          id="book"
+          type="file"
+          accept=".epub,application/epub+zip"
+        /><small>Up to 20 MiB · 1,500 archive entries · 80 MiB expanded</small
+        ><span id="filename"></span>
+      </div>
+      <button id="convert" type="button" disabled>Convert book</button
+      ><progress id="progress" hidden></progress>
+      <p id="status" role="status" aria-live="polite"></p>
+      <section id="result" hidden aria-label="Converted book">
+        <strong>Ready to download</strong>
+        <p id="summary"></p>
+        <a id="download" class="download" download>Download book</a>
+      </section>
+      <details>
+        <summary>Compatibility and formatting</summary>
+        <p>
+          Use these files for compatible Kindle devices or reading software,
+          typically by USB transfer. This tool does not send books to Amazon.
+          Chapters, navigation and supported images are included; complex
+          layouts, interactive content, embedded fonts and advanced styling may
+          change. Check the result in your reader.
+        </p>
+        <p>
+          Encrypted EPUBs (including books with obfuscated fonts) are rejected.
+          Fixed-layout books and unusual EPUB features may fail or render
+          differently. Each archive entry is limited to 16 MiB; output is
+          limited to 80 MiB.
+        </p>
+      </details>
+      <footer>
+        Powered by Ken-B/epub-to-kindle, with Calibre-derived format code.
+        Modified for ihavesomework. GPL-3.0; no warranty. You may redistribute
+        and modify under that license.
+      </footer>
+    </main>
+    <!-- CONVERTER_SCRIPTS -->
+  </body>
+</html>

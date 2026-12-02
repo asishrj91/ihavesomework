@@ -1,0 +1,8 @@
+Standalone EPUB to Kindle converter
+
+Based on https://github.com/Ken-B/epub-to-kindle at 82361babb5ea5e96e935f88f8627a72e5c4a0ef2.
+Engine: GPL-3.0, including upstream notices for Calibre and its other sources.
+Local modifications: isolated UI, no network requests or service worker, bounded ZIP reading, encrypted EPUB rejection, file size checks, explicit conversion button, output validation.
+The modified application source is included in converter-source.zip.
+JSZip is distributed under its MIT license (JSZip-LICENSE.txt).
+This tool comes WITHOUT ANY WARRANTY; redistribution and modification are permitted under GPL-3.0.

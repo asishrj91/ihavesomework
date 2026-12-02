@@ -1,0 +1,124 @@
+{
+  "kindleConverter": {
+    "title": "EPUB to Kindle",
+    "description": "Convert unencrypted EPUB books to MOBI or AZW3 locally, with chapters, navigation, and supported images.",
+    "shortDescription": "Convert EPUB to MOBI or AZW3"
+  },
+  "imageFormatTools": {
+    "title": "Image Format Tools",
+    "description": "Convert WebP, AVIF, SVG, and GIF images or encode images as Base64 locally in your browser.",
+    "shortDescription": "Convert image formats and encode images as Base64"
+  },
+  "modelConverter": {
+    "title": "3D Model Converter",
+    "description": "Convert OBJ and STL meshes and self-contained glTF 2.0 and GLB models locally in your browser.",
+    "shortDescription": "Convert OBJ, STL, glTF, and GLB models"
+  },
+  "documentConverter": {
+    "title": "Document and Ebook Converter",
+    "description": "Convert Markdown, HTML, and RTF to DOCX or create a simple EPUB from TXT locally in your browser.",
+    "shortDescription": "Create DOCX documents and EPUB ebooks"
+  },
+  "fontConverter": {
+    "title": "Font Converter",
+    "description": "Convert TTF, OTF, WOFF, and WOFF2 locally, including CFF to TrueType outlines.",
+    "shortDescription": "Convert TTF, OTF, WOFF, and WOFF2"
+  },
+  "videoToMp4": {
+    "title": "Video to MP4",
+    "description": "Convert MOV, MKV, or WebM videos to H.264 MP4 in your browser.",
+    "shortDescription": "Make an MP4 video from MOV, MKV, or WebM"
+  },
+  "archiveTools": {
+    "title": "Archive Tools",
+    "description": "Convert ZIP and TAR archives, compress TAR to GZIP, or extract files locally in your browser.",
+    "shortDescription": "Convert ZIP/TAR, create TAR.GZ, and extract files"
+  },
+  "audioConverter": {
+    "bitrate": "Audio bitrate",
+    "bitrateDescription": "Choose the output bitrate for MP3, AAC, or OGG. Higher rates usually mean larger files.",
+    "description": "Convert audio files between different formats.",
+    "inputTitle": "Audio Input",
+    "longDescription": "This tool allows you to convert audio files from one format to another, supporting a wide range of audio formats for seamless conversion.",
+    "outputFormat": "output Format",
+    "outputFormatDescription": "Select the desired output audio format",
+    "outputTitle": "Converted Audio",
+    "shortDescription": "Convert audio files to various formats.",
+    "title": "Audio Converter"
+  },
+  "convertToJPG": {
+    "description": "Convert various image formats to JPG with customizable quality and background color settings.",
+    "failedToConvert": "Conversion of image(s) to JPG failed. Please try again.",
+    "inputTitle": "Input Images",
+    "options": {
+      "colorDescription": "Background color (for transparent images)",
+      "quality": "Conversion Quality:",
+      "qualityDescription": "Higher values = better quality, larger file size",
+      "title": "Conversion Settings"
+    },
+    "resultTitle": "JPG Images",
+    "shortDescription": "Convert images to JPG Format with quality control",
+    "title": "Convert Images to JPG"
+  },
+  "convertToWebp": {
+    "description": "Convert various image formats to WebP format with customizable quality and background color settings.",
+    "failedToConvert": "Conversion of image(s) to WebP failed. Please try again.",
+    "inputTitle": "Input Images",
+    "options": {
+      "colorDescription": "Background color (for transparent images)",
+      "quality": "Conversion Quality:",
+      "qualityDescription": "Higher values = better quality, larger file size",
+      "title": "Conversion Settings"
+    },
+    "resultTitle": "WEBP Images",
+    "shortDescription": "Convert Images to WebP Format with quality control.",
+    "title": "Convert Images to WebP"
+  },
+  "videoToGif": {
+    "description": "Convert video files to animated GIF format. Extract specific time ranges and create shareable animated images.",
+    "inputTitle": "Input Video",
+    "options": {
+      "endTime": "End Time",
+      "high": "High",
+      "low": "Low",
+      "mid": "Medium",
+      "quality": "Quality",
+      "startTime": "Start Time",
+      "timestamps": "Timestamps",
+      "ultra": "Ultra"
+    },
+    "resultTitle": "Output GIF",
+    "shortDescription": "Convert video to animated GIF",
+    "title": "Video to GIF"
+  },
+  "conversionCenter": {
+    "title": "Conversion Center",
+    "description": "Convert units, colors, time zones, coordinates, time, data, and text privately in your browser.",
+    "shortDescription": "Convert everyday units, coordinates, and time zones."
+  },
+  "dataConversionCenter": {
+    "title": "Data Conversion Center",
+    "description": "Convert CSV, Excel, JSON, XML, YAML, SQL, and TSV files in your browser.",
+    "shortDescription": "Move structured data between useful formats."
+  },
+  "subtitleConverter": {
+    "title": "Subtitle Converter",
+    "description": "Convert SRT to VTT, VTT to SRT, and ASS to SRT. Keep cue timing and dialogue, preview the result, and download locally.",
+    "shortDescription": "Turn captions into the format your video needs."
+  },
+  "officeDocument": {
+    "title": "Word Document Editor",
+    "description": "Write and format documents in your browser, then export editable DOCX files.",
+    "shortDescription": "Create formatted Word documents in your browser."
+  },
+  "spreadsheetEditor": {
+    "title": "Excel Spreadsheet Editor",
+    "description": "Edit a spreadsheet, use common formulas, and export XLSX or CSV files.",
+    "shortDescription": "Build workbooks with a simple formula-enabled grid."
+  },
+  "presentationCreator": {
+    "title": "PowerPoint Creator",
+    "description": "Create a widescreen slide deck and download it as an editable PPTX file.",
+    "shortDescription": "Build and export a simple PowerPoint presentation."
+  }
+}

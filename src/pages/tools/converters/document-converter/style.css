@@ -1,0 +1,147 @@
+.document-converter {
+  max-width: 950px;
+  margin: auto;
+  padding: 26px;
+  color: var(--ink);
+}
+.document-converter header h2 {
+  font-size: 27px;
+  letter-spacing: -0.7px;
+  margin: 9px 0;
+}
+.document-converter header p,
+.document-converter-note {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+.document-converter-modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 24px 0;
+}
+.document-converter-modes button {
+  padding: 15px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+}
+.document-converter-modes button[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--soft-green);
+}
+.document-converter-modes strong,
+.document-converter-modes span {
+  display: block;
+}
+.document-converter-modes strong {
+  color: var(--green);
+  font-size: 14px;
+}
+.document-converter-modes span {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.document-converter-panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.document-converter-panel h3 {
+  margin: 0 0 16px;
+  font-size: 17px;
+}
+.document-converter-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  padding: 35px 15px;
+  text-align: center;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  background: var(--page);
+}
+.document-converter-drop.is-dragging {
+  border-color: var(--green);
+  background: var(--soft-green);
+}
+.document-converter-drop > svg {
+  font-size: 42px;
+  color: var(--green);
+}
+.document-converter-drop strong {
+  overflow-wrap: anywhere;
+}
+.document-converter-drop span,
+.document-converter-ready span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.document-converter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.document-converter-status {
+  min-height: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.document-converter-ready {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--soft-green);
+}
+.document-converter-ready strong {
+  color: var(--green);
+}
+.document-converter-ready span {
+  flex: 1;
+}
+.document-converter-help {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.document-converter-help summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+.document-converter .MuiButton-root {
+  text-transform: none;
+}
+.document-converter-modes button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+@media (max-width: 750px) {
+  .document-converter {
+    padding: 15px;
+  }
+  .document-converter-modes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .document-converter-actions {
+    flex-wrap: wrap;
+  }
+  .document-converter-ready span {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,160 @@
+.font-converter {
+  max-width: 900px;
+  margin: auto;
+  padding: 26px;
+  color: var(--ink);
+}
+.font-converter header h2 {
+  font-size: 27px;
+  letter-spacing: -0.7px;
+  margin: 9px 0;
+}
+.font-converter header p,
+.font-converter-advanced p,
+.font-converter-help {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+.font-converter-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 24px 0;
+}
+.font-converter-modes button {
+  padding: 16px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  cursor: pointer;
+}
+.font-converter-modes button[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--soft-green);
+}
+.font-converter-modes strong,
+.font-converter-modes span {
+  display: block;
+}
+.font-converter-modes strong {
+  color: var(--green);
+  font-size: 15px;
+}
+.font-converter-modes span {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.font-converter-panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.font-converter-panel.is-dragging {
+  border-color: var(--green);
+  background: var(--soft-green);
+}
+.font-converter-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 36px 15px;
+  text-align: center;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  background: var(--page);
+}
+.font-converter-drop > svg {
+  color: var(--green);
+  font-size: 44px;
+}
+.font-converter-drop strong {
+  overflow-wrap: anywhere;
+}
+.font-converter-drop span,
+.font-converter-ready span {
+  color: var(--muted);
+  font-size: 12px;
+}
+.font-converter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.font-converter-ready {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--soft-green);
+}
+.font-converter-ready strong {
+  color: var(--green);
+}
+.font-converter-ready span {
+  flex: 1;
+}
+.font-converter-advanced {
+  margin-top: 24px;
+}
+.font-converter-advanced h3 {
+  font-size: 16px;
+}
+.font-converter-advanced iframe {
+  display: block;
+  width: 100%;
+  height: 830px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.font-converter-legal {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.font-converter-legal a {
+  color: var(--green);
+}
+.font-converter-help {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-size: 12px;
+}
+.font-converter-help summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+.font-converter .MuiButton-root {
+  text-transform: none;
+}
+.font-converter-modes button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .font-converter {
+    padding: 15px;
+  }
+  .font-converter-modes {
+    grid-template-columns: 1fr;
+  }
+  .font-converter-panel {
+    padding: 16px;
+  }
+  .font-converter-ready span {
+    flex-basis: 100%;
+  }
+  .font-converter-advanced iframe {
+    height: 970px;
+  }
+}

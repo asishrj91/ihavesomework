@@ -1,0 +1,225 @@
+.image-format-tools {
+  max-width: 1100px;
+  margin: auto;
+  padding: 26px;
+  color: var(--ink);
+}
+.image-format-intro h2 {
+  font-size: 27px;
+  letter-spacing: -0.7px;
+  margin: 9px 0;
+}
+.image-format-intro p,
+.image-format-note {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 13px;
+}
+.image-format-modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+.image-format-modes button {
+  text-align: left;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+.image-format-modes button[aria-pressed='true'] {
+  border-color: var(--green);
+  background: var(--soft-green);
+}
+.image-format-modes strong {
+  display: block;
+  font-size: 16px;
+  color: var(--green);
+}
+.image-format-modes span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.image-format-workspace {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.image-format-panel {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.image-format-panel h3 {
+  margin: 0 0 18px;
+  font-size: 17px;
+}
+.image-format-dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  text-align: center;
+  padding: 30px 15px;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  background: var(--page);
+}
+.image-format-dropzone.is-dragging {
+  border-color: var(--green);
+  background: var(--soft-green);
+}
+.image-format-dropzone strong {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.image-format-dropzone > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.image-format-dropzone > svg,
+.image-format-empty > svg {
+  font-size: 42px;
+  color: var(--green);
+}
+.image-format-result {
+  display: flex;
+  flex-direction: column;
+}
+.image-format-image-preview {
+  min-height: 180px;
+  max-height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  border-radius: 10px;
+  background-color: var(--page);
+  background-image: linear-gradient(45deg, var(--line) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--line) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--line) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--line) 75%);
+  background-size: 20px 20px;
+  background-position:
+    0 0,
+    0 10px,
+    10px -10px,
+    -10px 0;
+}
+.image-format-image-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+}
+.image-format-empty {
+  flex: 1;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.image-format-empty > svg {
+  opacity: 0.6;
+}
+.image-format-preview-label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.image-format-preview-label textarea {
+  width: 100%;
+  min-height: 200px;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  resize: vertical;
+  background: var(--page);
+  color: var(--ink);
+  font:
+    12px/1.6 ui-monospace,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.image-format-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.image-format-convert-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+.image-format-status {
+  min-height: 18px;
+  margin: 18px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.image-format-help {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.image-format-help summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink);
+}
+.image-format-tools .MuiButton-root {
+  text-transform: none;
+}
+.image-format-modes button:focus-visible,
+.image-format-preview-label textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+@media (max-width: 750px) {
+  .image-format-tools {
+    padding: 15px;
+  }
+  .image-format-intro h2 {
+    font-size: 23px;
+  }
+  .image-format-modes {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .image-format-modes button {
+    padding: 13px 11px;
+  }
+  .image-format-modes strong {
+    font-size: 14px;
+  }
+  .image-format-modes span {
+    font-size: 10px;
+  }
+  .image-format-workspace {
+    grid-template-columns: 1fr;
+  }
+  .image-format-panel {
+    padding: 16px;
+  }
+}
